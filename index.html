@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#F3F0E8">
+  <title>Neko Game — играй онлайн без скачивания</title>
+  <meta name="description" content="Neko Game — яркая коллекция браузерных игр. Космо-Кот, 2048, Неоновая змейка, Тетрис, Сапёр, Арканоид и другие игры — бесплатно, без регистрации и скачивания.">
+  <meta property="og:title" content="Neko Game — играй онлайн без скачивания">
+  <meta property="og:description" content="10 ярких игр прямо в браузере. Без скачивания, рекламы и регистрации.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23121218'/%3E%3Cpath d='M25 18l23 14-23 14V18z' fill='%23D7FF4F'/%3E%3Ccircle cx='49' cy='15' r='5' fill='%236C4DFF'/%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fonts/unbounded-cyr.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/manrope-cyr.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/covers.css">
+  <link rel="stylesheet" href="css/games.css">
+</head>
+<body>
+  <!-- Иконочный спрайт -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="svg-sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7.5"/><path d="M21 21l-4.3-4.3"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5l13 7.5-13 7.5v-15z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14M19 12l-7 7-7-7"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M23 9l-6 6M17 9l6 6"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.7V17c0 .5-.5 1-1 1.2C7.8 18.8 7 20.2 7 22M14 14.7V17c0 .5.5 1 1 1.2 1.2.6 2 2 2 3.8M18 2H6v7a6 6 0 0 0 12 0V2z"/></symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.8 9.8 0 0 1 6.7 2.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-9 9 9.8 9.8 0 0 1-6.7-2.7L3 16M8 16H3v5"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 5.9 6.5.95-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.05 1.1-6.5-4.7-4.6 6.5-.95L12 2.5z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></symbol>
+  </svg>
+
+  <!-- Бегущая строка -->
+  <div class="topline" aria-hidden="true">
+    <div class="topline__track">
+      <span>🔥 Неделя рекордов: удвой свой лучший счёт в 2048</span><i>✦</i>
+      <span>🚀 Новинка: Космо-Кот уже в каталоге</span><i>✦</i>
+      <span>🎁 Ежедневный бонус: +50 монет за вход</span><i>✦</i>
+      <span>🕹️ 10 игр — без скачивания и регистрации</span><i>✦</i>
+      <span>🔥 Неделя рекордов: удвой свой лучший счёт в 2048</span><i>✦</i>
+      <span>🚀 Новинка: Космо-Кот уже в каталоге</span><i>✦</i>
+      <span>🎁 Ежедневный бонус: +50 монет за вход</span><i>✦</i>
+      <span>🕹️ 10 игр — без скачивания и регистрации</span><i>✦</i>
+    </div>
+  </div>
+
+  <!-- Шапка -->
+  <header class="site-header" id="top">
+    <div class="container header__inner">
+      <a class="logo" href="#top" aria-label="Neko Game — на главную">
+        <span class="logo__mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#121218"/><path d="M15 11.5l15 8.5-15 8.5v-17z" fill="#D7FF4F"/><circle cx="31" cy="9" r="4" fill="#6C4DFF"/></svg>
+        </span>
+        <span class="logo__text">NEKO GAME<i>.</i></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a href="#catalog" class="nav-link" data-nav="catalog">Игры</a>
+        <button type="button" class="nav-link" data-nav="new">Новинки</button>
+        <button type="button" class="nav-link" data-nav="top">Топ недели</button>
+      </nav>
+
+      <div class="header-search" id="headerSearch" role="search">
+        <svg class="icon header-search__icon"><use href="#i-search"/></svg>
+        <input type="search" id="searchInput" placeholder="Найти игру..." aria-label="Поиск по играм" autocomplete="off" spellcheck="false">
+        <kbd class="header-search__kbd" title="Нажмите / чтобы начать поиск">/</kbd>
+        <button type="button" class="header-search__clear" id="searchClear" aria-label="Очистить поиск" hidden>
+          <svg class="icon"><use href="#i-close"/></svg>
+        </button>
+        <div class="search-suggest" id="searchSuggest" hidden></div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn header-search-toggle" id="mobileSearchToggle" aria-label="Поиск по играм">
+          <svg class="icon"><use href="#i-search"/></svg>
+        </button>
+        <button type="button" class="coin-pill" id="coinPill" aria-label="Открыть кошелёк и профиль">
+          <span class="coin" aria-hidden="true">✦</span>
+          <span class="coin-pill__num" id="coinCount">350</span>
+        </button>
+        <button type="button" class="avatar-btn" id="avatarBtn" aria-label="Открыть профиль">
+          <span id="avatarInitial">И</span><i aria-hidden="true"></i>
+        </button>
+        <button type="button" class="icon-btn burger" id="menuBtn" aria-label="Открыть меню" aria-controls="mobileMenu" aria-expanded="false">
+          <svg class="icon"><use href="#i-menu"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Поиск для мобильных -->
+    <div class="mobile-search" id="mobileSearchBar" hidden>
+      <form class="mobile-search__form" id="mobileSearchForm" role="search">
+        <svg class="icon"><use href="#i-search"/></svg>
+        <input type="search" id="mobileSearchInput" placeholder="Найти игру..." aria-label="Поиск по играм" autocomplete="off" spellcheck="false">
+        <button type="button" class="mobile-search__cancel" id="mobileSearchCancel">Отмена</button>
+      </form>
+    </div>
+  </header>
+
+  <main>
+    <!-- Герой -->
+    <section class="hero container" aria-labelledby="heroTitle">
+      <div class="hero__bg" aria-hidden="true"></div>
+      <div class="hero__content">
+        <div class="hero__eyebrow"><span class="pulse-dot"></span> Игра недели <span class="hero__eyebrow-sep"></span> Экшен</div>
+        <h1 class="hero__title" id="heroTitle">
+          <span class="hero__title-top">КОСМО</span>
+          <span class="hero__title-bottom">-КОТ<svg class="hero__title-star" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 2l5.4 16.6L46 24l-16.6 5.4L24 46l-5.4-16.6L2 24l16.6-5.4L24 2z" fill="currentColor"/></svg></span>
+        </h1>
+        <p class="hero__tagline">Один кот. Одна галактика.<br>Ноль шансов у астероидов.</p>
+        <p class="hero__text">Управляй звездолётом, уворачивайся от метеоритов и разбей флот пришельцев. Автоогонь уже включён — осталось только не пропустить удар.</p>
+        <div class="hero__actions">
+          <button type="button" class="btn btn--lime btn--lg" id="heroPlayBtn">
+            <span class="btn__icon"><svg class="icon"><use href="#i-play"/></svg></span>
+            Играть бесплатно
+          </button>
+          <a class="btn btn--ghost btn--lg" href="#catalog">Все игры <svg class="icon"><use href="#i-arrow-down"/></svg></a>
+        </div>
+        <ul class="hero__stats" aria-label="Статистика игры">
+          <li><strong>4.9</strong><span>★ рейтинг</span></li>
+          <li><strong>128K</strong><span>игроков</span></li>
+          <li><strong>12 480</strong><span>рекорд недели</span></li>
+        </ul>
+      </div>
+
+      <div class="hero__visual" aria-hidden="true">
+        <div class="hero__glow hero__glow--violet"></div>
+        <div class="hero__glow hero__glow--lime"></div>
+        <div class="hero__art" id="heroArt">
+          <svg class="hero-svg" viewBox="0 0 560 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="hg-planet" cx="32%" cy="28%" r="78%">
+                <stop offset="0" stop-color="#FFC56E"/>
+                <stop offset="0.42" stop-color="#FF5C9A"/>
+                <stop offset="0.82" stop-color="#7A3BFF"/>
+                <stop offset="1" stop-color="#3B1AA8"/>
+              </radialGradient>
+              <linearGradient id="hg-helmet" x1="160" y1="150" x2="315" y2="305" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#A9EDFF" stop-opacity="0.5"/>
+                <stop offset="1" stop-color="#6C4DFF" stop-opacity="0.18"/>
+              </linearGradient>
+              <linearGradient id="hg-suit" x1="200" y1="292" x2="280" y2="398" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#FFFFFF"/>
+                <stop offset="1" stop-color="#D9D0FF"/>
+              </linearGradient>
+              <linearGradient id="hg-ufo" x1="410" y1="100" x2="505" y2="145" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#E7FF7A"/>
+                <stop offset="1" stop-color="#8EDB2A"/>
+              </linearGradient>
+              <linearGradient id="hg-beam" x1="460" y1="130" x2="460" y2="225" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#D7FF4F" stop-opacity="0.34"/>
+                <stop offset="1" stop-color="#D7FF4F" stop-opacity="0"/>
+              </linearGradient>
+              <filter id="hg-blur" x="-60%" y="-60%" width="220%" height="220%">
+                <feGaussianBlur stdDeviation="42"/>
+              </filter>
+              <clipPath id="hg-planet-clip"><circle cx="420" cy="350" r="98"/></clipPath>
+            </defs>
+
+            <!-- звёзды -->
+            <g fill="#FFFFFF">
+              <circle cx="44" cy="60" r="2.2" opacity=".8"/>
+              <circle cx="140" cy="38" r="1.6" opacity=".55"/>
+              <circle cx="330" cy="52" r="2" opacity=".7"/>
+              <circle cx="520" cy="222" r="1.8" opacity=".6"/>
+              <circle cx="356" cy="170" r="1.5" opacity=".5"/>
+              <circle cx="52" cy="232" r="1.7" opacity=".55"/>
+              <circle cx="116" cy="446" r="2" opacity=".5"/>
+              <circle cx="330" cy="460" r="1.6" opacity=".6"/>
+              <circle cx="470" cy="34" r="1.8" opacity=".55"/>
+              <circle cx="286" cy="112" r="1.4" opacity=".45"/>
+            </g>
+            <g fill="#D7FF4F" class="hv-twinkle hv-twinkle--1">
+              <path d="M96 108l4.2 11.8L112 124l-11.8 4.2L96 140l-4.2-11.8L80 124l11.8-4.2L96 108z"/>
+            </g>
+            <g fill="#FFFFFF" class="hv-twinkle hv-twinkle--2">
+              <path d="M358 122l3 8.5 8.5 3-8.5 3-3 8.5-3-8.5-8.5-3 8.5-3 3-8.5z" opacity=".85"/>
+            </g>
+            <g fill="#FFD84D" class="hv-twinkle hv-twinkle--3">
+              <path d="M66 318l2.6 7.4 7.4 2.6-7.4 2.6-2.6 7.4-2.6-7.4-7.4-2.6 7.4-2.6 2.6-7.4z"/>
+            </g>
+
+            <!-- планета -->
+            <circle cx="420" cy="352" r="128" fill="#FF5C9A" opacity=".55" filter="url(#hg-blur)"/>
+            <g transform="rotate(-14 420 350)">
+              <ellipse cx="420" cy="350" rx="154" ry="40" stroke="#D7FF4F" stroke-width="13" stroke-linecap="round" pathLength="100" stroke-dasharray="50 50" stroke-dashoffset="50" opacity=".9"/>
+            </g>
+            <circle cx="420" cy="350" r="98" fill="url(#hg-planet)"/>
+            <g clip-path="url(#hg-planet-clip)">
+              <path d="M306 330 C360 308 448 306 540 334" stroke="#FFD84D" stroke-width="11" opacity=".45"/>
+              <path d="M300 366 C372 346 458 350 544 376" stroke="#FF7A3D" stroke-width="16" opacity=".38"/>
+              <path d="M322 404 C386 386 456 392 522 412" stroke="#3B1AA8" stroke-width="14" opacity=".35"/>
+              <ellipse cx="384" cy="302" rx="42" ry="16" fill="#FFFFFF" opacity=".26" transform="rotate(-22 384 302)"/>
+              <circle cx="470" cy="342" r="15" fill="#FFFFFF" opacity=".14"/>
+              <circle cx="398" cy="386" r="9" fill="#3B1AA8" opacity=".3"/>
+            </g>
+            <g transform="rotate(-14 420 350)">
+              <ellipse cx="420" cy="350" rx="154" ry="40" stroke="#D7FF4F" stroke-width="13" stroke-linecap="round" pathLength="100" stroke-dasharray="50 50"/>
+              <ellipse cx="420" cy="350" rx="154" ry="40" stroke="#FFFFFF" stroke-width="2.5" pathLength="100" stroke-dasharray="50 50" opacity=".45"/>
+            </g>
+
+            <!-- маленькая луна -->
+            <g class="hv-float hv-float--moon">
+              <circle cx="76" cy="72" r="25" fill="#D7FF4F"/>
+              <circle cx="68" cy="66" r="6" fill="#B8E438" opacity=".8"/>
+              <circle cx="86" cy="80" r="4" fill="#B8E438" opacity=".8"/>
+              <circle cx="70" cy="84" r="2.6" fill="#B8E438" opacity=".8"/>
+            </g>
+
+            <!-- НЛО -->
+            <g class="hv-ufo">
+              <path d="M438 132 L492 132 L522 218 L408 218 Z" fill="url(#hg-beam)"/>
+              <path d="M439 112 C442 86 488 86 491 112 Z" fill="#8FE8FF" stroke="#FFFFFF" stroke-width="4"/>
+              <ellipse cx="465" cy="120" rx="55" ry="17" fill="url(#hg-ufo)" stroke="#121218" stroke-width="4"/>
+              <path d="M420 120 C438 136 492 136 510 120" stroke="#121218" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="436" cy="122" r="3.6" fill="#6C4DFF"/>
+              <circle cx="452" cy="127" r="3.6" fill="#FF5C9A"/>
+              <circle cx="468" cy="128" r="3.6" fill="#FFFDF8"/>
+              <circle cx="484" cy="125" r="3.6" fill="#6C4DFF"/>
+              <path d="M465 103V88" stroke="#D7FF4F" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="465" cy="84" r="6" fill="#D7FF4F"/>
+            </g>
+
+            <!-- астероиды -->
+            <g class="hv-ast hv-ast--1">
+              <path d="M48 402 L62 380 L88 372 L112 382 L122 404 L110 426 L84 432 L60 422 Z" fill="#544E8C" stroke="#8B84CB" stroke-width="3.5" stroke-linejoin="round"/>
+              <circle cx="74" cy="392" r="6" fill="#3D386C"/>
+              <circle cx="100" cy="408" r="8" fill="#3D386C"/>
+              <circle cx="78" cy="416" r="3.6" fill="#3D386C"/>
+            </g>
+            <g class="hv-ast hv-ast--2">
+              <path d="M366 46 L384 30 L406 38 L416 58 L406 78 L382 84 L364 68 Z" fill="#6A63A4" stroke="#A69FE3" stroke-width="3" stroke-linejoin="round"/>
+              <circle cx="386" cy="54" r="6" fill="#4A4580"/>
+              <circle cx="398" cy="68" r="3.4" fill="#4A4580"/>
+            </g>
+
+            <!-- космонавт-кот -->
+            <g class="hv-cat">
+              <g transform="rotate(-6 235 270)">
+                <!-- трос -->
+                <path d="M186 344 C138 360 96 346 88 312 C83 290 96 272 116 266" stroke="#D7FF4F" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="2 10" opacity=".8"/>
+                <!-- ноги -->
+                <rect x="204" y="374" width="28" height="46" rx="14" fill="#F4F0FF"/>
+                <rect x="238" y="374" width="28" height="46" rx="14" fill="#F4F0FF"/>
+                <ellipse cx="216" cy="424" rx="22" ry="12" fill="#6C4DFF"/>
+                <ellipse cx="254" cy="424" rx="22" ry="12" fill="#6C4DFF"/>
+                <!-- левая рука -->
+                <path d="M198 320 C180 334 172 350 168 364" stroke="#F7F4FF" stroke-width="24" stroke-linecap="round"/>
+                <circle cx="166" cy="370" r="15" fill="#D7FF4F"/>
+                <!-- туловище -->
+                <rect x="190" y="290" width="90" height="98" rx="38" fill="url(#hg-suit)"/>
+                <rect x="213" y="318" width="44" height="34" rx="11" fill="#6C4DFF"/>
+                <circle cx="226" cy="331" r="4.5" fill="#D7FF4F"/>
+                <circle cx="238" cy="331" r="4.5" fill="#FF5C9A"/>
+                <circle cx="250" cy="331" r="4.5" fill="#8FE8FF"/>
+                <rect x="223" y="341" width="24" height="4" rx="2" fill="#FFFFFF" opacity=".65"/>
+                <rect x="196" y="368" width="78" height="11" rx="5.5" fill="#D7FF4F"/>
+                <rect x="225" y="366" width="20" height="15" rx="5" fill="#121218"/>
+                <!-- правая рука -->
+                <path d="M272 314 C288 306 300 294 308 280" stroke="#F7F4FF" stroke-width="24" stroke-linecap="round"/>
+                <circle cx="311" cy="276" r="16" fill="#D7FF4F"/>
+                <!-- шлем -->
+                <circle cx="235" cy="225" r="82" fill="url(#hg-helmet)" stroke="#FFFFFF" stroke-width="6"/>
+                <circle cx="235" cy="225" r="73" stroke="#FFFFFF" stroke-width="2" opacity=".22"/>
+                <!-- уши -->
+                <path d="M190 208 L194 162 L226 189 Z" fill="#FF9A3D" stroke="#FF9A3D" stroke-width="9" stroke-linejoin="round"/>
+                <path d="M280 208 L276 162 L244 189 Z" fill="#FF9A3D" stroke="#FF9A3D" stroke-width="9" stroke-linejoin="round"/>
+                <path d="M198 196 L200 175 L215 189 Z" fill="#FFC4AE"/>
+                <path d="M272 196 L270 175 L255 189 Z" fill="#FFC4AE"/>
+                <!-- голова -->
+                <ellipse cx="235" cy="232" rx="56" ry="48" fill="#FF9A3D"/>
+                <path d="M225 192V203M235 190V203M245 192V203" stroke="#E8762C" stroke-width="5" stroke-linecap="round"/>
+                <!-- глаза -->
+                <ellipse cx="214" cy="234" rx="10" ry="13" fill="#1A1335"/>
+                <ellipse cx="256" cy="234" rx="10" ry="13" fill="#1A1335"/>
+                <circle cx="211" cy="229" r="3.6" fill="#FFFFFF"/>
+                <circle cx="253" cy="229" r="3.6" fill="#FFFFFF"/>
+                <circle cx="218" cy="240" r="1.7" fill="#FFFFFF" opacity=".85"/>
+                <circle cx="260" cy="240" r="1.7" fill="#FFFFFF" opacity=".85"/>
+                <!-- щёки и нос -->
+                <ellipse cx="195" cy="250" rx="9" ry="5" fill="#FF5C7A" opacity=".5"/>
+                <ellipse cx="275" cy="250" rx="9" ry="5" fill="#FF5C7A" opacity=".5"/>
+                <path d="M230 243 H240 L235 250 Z" fill="#FF4D7E" stroke="#FF4D7E" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M235 250 C235 257 228 258 225 257M235 250 C235 257 242 258 245 257" stroke="#5B2A1E" stroke-width="3" stroke-linecap="round"/>
+                <!-- усы -->
+                <path d="M190 243 L170 238M190 250 L169 252M280 243 L300 238M280 250 L301 252" stroke="#FFF3D6" stroke-width="2.6" stroke-linecap="round" opacity=".9"/>
+                <!-- блик шлема -->
+                <path d="M176 198 A72 72 0 0 1 222 150" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" opacity=".8"/>
+                <circle cx="273" cy="160" r="5" fill="#FFFFFF" opacity=".55"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+        <div class="float-chip float-chip--rating">
+          <span class="float-chip__star">★</span>
+          <div><strong>4.9</strong><small>2 412 оценок</small></div>
+        </div>
+        <div class="float-chip float-chip--best">
+          <span class="float-chip__icon">🏆</span>
+          <div><strong>Рекорд недели</strong><small>12 480 очков</small></div>
+        </div>
+      </div>
+    </section>
+    <!-- Недавно играли -->
+    <section class="continue container" id="continueSection" hidden aria-labelledby="continueTitle">
+      <div class="section-head section-head--compact">
+        <div>
+          <span class="kicker">С ВОЗВРАЩЕНИЕМ</span>
+          <h2 id="continueTitle">Продолжить игру</h2>
+        </div>
+      </div>
+      <div class="continue-row" id="continueRow"></div>
+    </section>
+
+    <!-- Каталог -->
+    <section class="catalog container" id="catalog" aria-labelledby="catalogTitle">
+      <div class="section-head">
+        <div>
+          <span class="kicker">КАТАЛОГ</span>
+          <h2 id="catalogTitle">Выбирай и играй</h2>
+        </div>
+        <div class="sort-wrap">
+          <label for="sortSelect">Сортировка</label>
+          <div class="select-wrap">
+            <select id="sortSelect" aria-label="Сортировка игр">
+              <option value="popular">Сначала популярные</option>
+              <option value="new">Сначала новинки</option>
+              <option value="rating">По рейтингу</option>
+              <option value="title">По названию</option>
+            </select>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="chips" id="filterChips" role="group" aria-label="Фильтр игр по категориям"></div>
+
+      <div class="catalog-layout">
+        <div class="catalog-main">
+          <div class="catalog-status">
+            <span id="catalogStatus">Показано 10 из 10 игр</span>
+            <button type="button" class="text-btn" id="resetFilters" hidden>Сбросить фильтры</button>
+          </div>
+          <div class="games-grid" id="gamesGrid" aria-live="polite"></div>
+          <div class="empty-state" id="emptyState" hidden>
+            <div class="empty-state__art" aria-hidden="true">👾</div>
+            <h3>Здесь пока пусто</h3>
+            <p>Попробуй изменить запрос или выбрать другую категорию — в каталоге точно найдётся что-то по душе.</p>
+            <button type="button" class="btn btn--dark" id="emptyResetBtn">Показать все игры</button>
+          </div>
+        </div>
+
+        <aside class="sidebar" aria-label="Рейтинг и бонусы">
+          <section class="panel leaderboard" id="leaderboard" aria-labelledby="leaderboardTitle">
+            <div class="panel__head">
+              <div>
+                <span class="kicker kicker--violet">СОРЕВНОВАНИЕ</span>
+                <h3 id="leaderboardTitle">Топ недели</h3>
+              </div>
+              <span class="panel__emoji" aria-hidden="true">🏆</span>
+            </div>
+            <div class="lb-tabs" role="tablist" aria-label="Период рейтинга">
+              <button type="button" class="lb-tab is-active" role="tab" aria-selected="true" data-lb="week">Неделя</button>
+              <button type="button" class="lb-tab" role="tab" aria-selected="false" data-lb="all">Всё время</button>
+            </div>
+            <ol class="lb-list" id="leaderboardList"></ol>
+            <div class="lb-you" id="leaderboardYou"></div>
+            <button type="button" class="lb-cta" id="lbPlayBtn">Побить рекорд <svg class="icon"><use href="#i-arrow-right"/></svg></button>
+          </section>
+
+          <section class="panel bonus" aria-labelledby="bonusTitle">
+            <div class="bonus__deco" aria-hidden="true"><span></span><span></span><span></span></div>
+            <span class="bonus__tag">ЕЖЕДНЕВНЫЙ БОНУС</span>
+            <h3 id="bonusTitle">+50 монет<br>за вход</h3>
+            <p>Заходи каждый день и копи монеты — скоро откроем на них новые игры и аватарки.</p>
+            <button type="button" class="btn btn--dark btn--full" data-bonus-btn>Забрать +50</button>
+          </section>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Подборки -->
+    <section class="collections container" aria-labelledby="collectionsTitle">
+      <div class="section-head section-head--compact">
+        <div>
+          <span class="kicker">ПОДБОРКИ</span>
+          <h2 id="collectionsTitle">Не знаешь, с чего начать?</h2>
+        </div>
+      </div>
+      <div class="collections-grid">
+        <button type="button" class="collection collection--violet" data-special="quick">
+          <span class="collection__tag">⏱ На 5 минут</span>
+          <h3>Быстрый перерыв</h3>
+          <p>Короткие и залипательные игры — успей до того, как остынет чай.</p>
+          <span class="collection__bottom"><span class="collection__icons"><i>🎯</i><i>🧠</i><i>🔢</i></span><span class="collection__link">Смотреть <svg class="icon"><use href="#i-arrow-right"/></svg></span></span>
+          <span class="collection__deco collection__deco--1" aria-hidden="true">✦</span>
+          <span class="collection__deco collection__deco--2" aria-hidden="true">✦</span>
+        </button>
+        <button type="button" class="collection collection--lime" data-special="brain">
+          <span class="collection__tag">🧩 Для мозгов</span>
+          <h3>Зарядка для извилин</h3>
+          <p>Логика, память и стратегия. Проверь, получится ли обыграть наш ИИ.</p>
+          <span class="collection__bottom"><span class="collection__icons"><i>💣</i><i>🧠</i><i>🔢</i></span><span class="collection__link">Смотреть <svg class="icon"><use href="#i-arrow-right"/></svg></span></span>
+          <span class="collection__deco collection__deco--1" aria-hidden="true">✳</span>
+          <span class="collection__deco collection__deco--2" aria-hidden="true">✳</span>
+        </button>
+        <button type="button" class="collection collection--orange" data-special="hardcore">
+          <span class="collection__tag">🔥 Хардкор</span>
+          <h3>На пределе скорости</h3>
+          <p>Экшен, космос и молниеносная реакция. Для тех, кто не боится рекордов.</p>
+          <span class="collection__bottom"><span class="collection__icons"><i>🐱</i><i>🧱</i><i>🏓</i></span><span class="collection__link">Смотреть <svg class="icon"><use href="#i-arrow-right"/></svg></span></span>
+          <span class="collection__deco collection__deco--1" aria-hidden="true">⚡</span>
+          <span class="collection__deco collection__deco--2" aria-hidden="true">⚡</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta container" aria-labelledby="ctaTitle">
+      <div class="cta__card">
+        <span class="cta__sticker cta__sticker--1" aria-hidden="true">🎮</span>
+        <span class="cta__sticker cta__sticker--2" aria-hidden="true">👾</span>
+        <span class="cta__sticker cta__sticker--3" aria-hidden="true">⭐</span>
+        <span class="cta__ring cta__ring--1" aria-hidden="true"></span>
+        <span class="cta__ring cta__ring--2" aria-hidden="true"></span>
+        <div class="cta__content">
+          <span class="cta__kicker">ХВАТИТ ЛИСТАТЬ</span>
+          <h2 id="ctaTitle">Твой следующий рекорд<br>уже заждался</h2>
+          <p>Нажми на кнопку — и мы подберём случайную игру из каталога. Судьба любит смелых!</p>
+          <button type="button" class="btn btn--lime btn--lg" id="randomGameBtn">Случайная игра <span aria-hidden="true">🎲</span></button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Подвал -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <a class="logo" href="#top" aria-label="Neko Game — наверх">
+          <span class="logo__mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#D7FF4F"/><path d="M15 11.5l15 8.5-15 8.5v-17z" fill="#121218"/><circle cx="31" cy="9" r="4" fill="#6C4DFF"/></svg>
+          </span>
+          <span class="logo__text">NEKO GAME<i>.</i></span>
+        </a>
+        <p>Игры, в которые играют сразу. Без скачиваний, регистрации и лишних вопросов.</p>
+      </div>
+      <nav class="footer__nav" aria-label="Навигация в подвале">
+        <a href="#catalog">Каталог игр</a>
+        <button type="button" data-nav="new">Новинки</button>
+        <button type="button" data-nav="top">Топ недели</button>
+        <button type="button" data-open-profile>Мой профиль</button>
+      </nav>
+      <div class="footer__note">
+        <span class="footer__made">Сделано с <span aria-hidden="true">💜</span> для игроков</span>
+        <span>© 2026 Neko Game. Все рекорды — твои.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Мобильное меню -->
+  <div class="menu-overlay" id="menuOverlay" hidden>
+    <div class="menu-backdrop" data-close-menu></div>
+    <aside class="menu-drawer" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Меню сайта">
+      <div class="menu-drawer__head">
+        <a class="logo" href="#top" data-close-menu>
+          <span class="logo__mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#121218"/><path d="M15 11.5l15 8.5-15 8.5v-17z" fill="#D7FF4F"/><circle cx="31" cy="9" r="4" fill="#6C4DFF"/></svg>
+          </span>
+          <span class="logo__text">NEKO GAME<i>.</i></span>
+        </a>
+        <button type="button" class="icon-btn" id="menuCloseBtn" aria-label="Закрыть меню"><svg class="icon"><use href="#i-close"/></svg></button>
+      </div>
+      <div class="menu-drawer__body">
+        <p class="menu-drawer__label">Навигация</p>
+        <button type="button" class="menu-link" data-menu-action="catalog">Игры <span>→</span></button>
+        <button type="button" class="menu-link" data-menu-action="new">Новинки <span>→</span></button>
+        <button type="button" class="menu-link" data-menu-action="top">Топ недели <span>→</span></button>
+        <button type="button" class="menu-link" data-menu-action="profile">Мой профиль <span>→</span></button>
+        <p class="menu-drawer__label">Быстрый старт</p>
+        <div class="menu-quick" id="menuQuick"></div>
+      </div>
+      <div class="menu-drawer__foot">
+        <p>10 игр · 0 рекламы · ∞ попыток</p>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Модальное окно игры -->
+  <div class="game-overlay" id="gameOverlay" role="dialog" aria-modal="true" aria-labelledby="gameTitle" hidden>
+    <div class="game-shell" id="gameShell" tabindex="-1">
+      <header class="game-topbar">
+        <div class="game-icon" id="gameIcon" aria-hidden="true">🐱</div>
+        <div class="game-info">
+          <h2 id="gameTitle">Космо-Кот</h2>
+          <p id="gameMeta">Экшен · ★ 4.9</p>
+        </div>
+        <div class="game-topbar__best" title="Твой лучший результат">
+          <span>Рекорд</span>
+          <strong id="gameBestTop">0</strong>
+        </div>
+        <div class="game-actions">
+          <button type="button" class="icon-btn icon-btn--soft" id="gameSoundBtn" aria-label="Выключить звук" title="Звук">
+            <svg class="icon"><use href="#i-volume"/></svg>
+          </button>
+          <button type="button" class="icon-btn icon-btn--soft" id="gameFavBtn" aria-label="Добавить в избранное" aria-pressed="false" title="В избранное">
+            <svg class="icon"><use href="#i-heart"/></svg>
+          </button>
+          <button type="button" class="icon-btn icon-btn--soft" id="gameFullBtn" aria-label="Открыть на весь экран" title="На весь экран">
+            <svg class="icon"><use href="#i-expand"/></svg>
+          </button>
+          <button type="button" class="icon-btn icon-btn--dark" id="gameCloseBtn" aria-label="Закрыть игру" title="Закрыть (Esc)">
+            <svg class="icon"><use href="#i-close"/></svg>
+          </button>
+        </div>
+      </header>
+      <div class="game-body" id="gameBody">
+        <div id="gameMount"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Профиль -->
+  <div class="modal-overlay" id="profileOverlay" role="dialog" aria-modal="true" aria-labelledby="profileName" hidden>
+    <div class="profile-shell" id="profileShell" tabindex="-1">
+      <div class="profile-cover">
+        <span class="profile-cover__shape profile-cover__shape--1" aria-hidden="true"></span>
+        <span class="profile-cover__shape profile-cover__shape--2" aria-hidden="true"></span>
+        <span class="profile-cover__shape profile-cover__shape--3" aria-hidden="true"></span>
+        <span class="profile-cover__word" aria-hidden="true">PLAY</span>
+        <button type="button" class="icon-btn icon-btn--glass profile-close" id="profileCloseBtn" aria-label="Закрыть профиль"><svg class="icon"><use href="#i-close"/></svg></button>
+        <div class="profile-head">
+          <div class="profile-avatar" id="profileAvatar">И</div>
+          <div class="profile-id">
+            <h2 id="profileName">Игрок</h2>
+            <p>Исследователь Neko Game</p>
+          </div>
+        </div>
+      </div>
+      <div class="profile-content" id="profileContent"></div>
+    </div>
+  </div>
+
+  <div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
+  <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+
+  <script src="js/games-data.js"></script>
+  <script src="js/engines-core.js"></script>
+  <script src="js/engines-cosmo.js"></script>
+  <script src="js/engines-snake.js"></script>
+  <script src="js/engines-pong.js"></script>
+  <script src="js/engines-breakout.js"></script>
+  <script src="js/engines-fruit.js"></script>
+  <script src="js/engines-2048.js"></script>
+  <script src="js/engines-mines.js"></script>
+  <script src="js/engines-memory.js"></script>
+  <script src="js/engines-tetris.js"></script>
+  <script src="js/engines-clicker.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
